@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Fotográfico 2026: ZV-E10 e Mercado Nacional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7;
+            color: #2d3436;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .camera-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid #3b82f6;
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Escolha de Equipamento 2026</h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">Análise profunda da Sony ZV-E10 e o guia definitivo para câmeras até R$ 5.000 no Brasil.</p>
+            <div class="mt-6 flex justify-center gap-4">
+                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">Teto: R$ 5.000</span>
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">Custo-Benefício Focado</span>
+            </div>
+        </header>
+
+        <!-- Seção ZV-E10 -->
+        <section class="mb-16 glass-card rounded-3xl p-6 md:p-10 shadow-sm border border-orange-100">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-orange-800 mb-4">O Dilema da Sony ZV-E10</h2>
+                    <p class="mb-4 text-slate-700 leading-relaxed text-justify">
+                        Esta seção analisa por que a ZV-E10 é amada por criadores de vídeo, mas perigosa para fotógrafos puros. Embora use o sensor da série a6000, ela sacrifica o **Obturador Mecânico** e o **Visor Ocular (EVF)**.
+                    </p>
+                    <ul class="space-evenly text-sm space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2">✘</span>
+                            <span><strong>Sincronia de Flash:</strong> Limitada a 1/30s (Impeditivo para estúdio).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2">✘</span>
+                            <span><strong>Rolling Shutter:</strong> Distorção em objetos em movimento rápido.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-2">✔</span>
+                            <span><strong>Foco Automático:</strong> O melhor rastreio ocular do mercado (Real-time Eye AF).</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="chart-container">
+                        <canvas id="chartZVE10"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-slate-400 mt-4 italic">Comparação de aptidão: Fotografia vs. Vídeo na ZV-E10</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Explorador de Mercado -->
+        <section class="mb-16">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Sugestões até R$ 5.000</h2>
+                <p class="text-slate-600">Navegue pelas 5 recomendações principais para quem está começando com foco em fotografia estática ou aprendizado técnico.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="suggestionGrid">
+                <!-- Cards populados via JS -->
+            </div>
+
+            <div class="mt-12 glass-card rounded-2xl p-6">
+                <h3 class="text-xl font-bold mb-6 text-center">Comparativo de Preços (Kit Padrão)</h3>
+                <div class="chart-container h-80">
+                    <canvas id="chartPrices"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Custo-Benefício Premium -->
+        <section class="mb-16">
+            <div class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white">
+                <div class="max-w-3xl">
+                    <h2 class="text-3xl font-bold mb-4 text-blue-400">Vale o Investimento Extra?</h2>
+                    <p class="text-slate-300 mb-8">
+                        Se você puder esticar o orçamento acima de R$ 5.000, estas 3 câmeras oferecem tecnologias de "Mini-Flagship", como foco assistido por Inteligência Artificial e corpos selados contra intempéries.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="cbGrid">
+                    <!-- Populado via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Estratégia -->
+        <footer class="bg-white border-t border-slate-200 p-8 rounded-t-3xl shadow-inner text-center">
+            <h3 class="text-2xl font-bold text-slate-800 mb-4">Veredito do Analista</h3>
+            <p class="text-slate-600 max-w-3xl mx-auto leading-relaxed mb-6">
+                Para quem quer **fotografia pura e profissional**, as DSLRs como a Nikon D5600 ainda entregam o melhor resultado técnico por real investido devido ao mercado de lentes usadas. Se o foco é **tecnologia moderna e portabilidade**, a Canon R50 é a escolha mais segura para os próximos 5 anos.
+            </p>
+            <p class="text-xs text-slate-400 uppercase tracking-widest">Relatório Técnico - Julho 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // Dados das Câmeras
+        const suggestions = [
+            { name: "Canon EOS R100", type: "Mirrorless", price: 3800, megapixels: 24.1, focus: "Casual / Portabilidade", pros: "Cores Canon, EVF OLED", cons: "Tela fixa, sem touch" },
+            { name: "Canon Rebel SL3", type: "DSLR", price: 4200, megapixels: 24.1, focus: "Estudantes", pros: "Bateria gigante, tela touch", cons: "Sistema DSLR em declínio" },
+            { name: "Canon Rebel T7", type: "DSLR", price: 3100, megapixels: 24.1, focus: "Baixo Orçamento", pros: "Preço imbatível, didática", cons: "Foco antigo, processador lento" },
+            { name: "Nikon Z30", type: "Mirrorless", price: 4900, megapixels: 20.9, focus: "Híbrido Foto/Vídeo", pros: "ISO alto incrível, ergonomia", cons: "Sem visor (EVF)" },
+            { name: "Nikon D5600", type: "DSLR", price: 3800, megapixels: 24.2, focus: "Fotografia Purista", pros: "Nitidez extrema (sem filtro AA)", cons: "Vídeo Full HD apenas" }
+        ];
+
+        const premiumCB = [
+            { name: "Canon EOS R50", price: "5.5k - 5.8k", feature: "Foco com IA", description: "O melhor cérebro de processamento para iniciantes hoje." },
+            { name: "Sony Alpha a6400", price: "6.2k - 6.8k", feature: "Corpo de Tanque", description: "Selada contra chuva e poeira, feita para durar anos." },
+            { name: "Nikon Z50 II", price: "7.5k - 8.5k", feature: "Alta Velocidade", description: "Captura fotos antes mesmo de você apertar o botão." }
+        ];
+
+        // Renderizar Cards Sugestões
+        const grid = document.getElementById('suggestionGrid');
+        suggestions.forEach(cam => {
+            const card = document.createElement('div');
+            card.className = "camera-card glass-card p-6 rounded-2xl flex flex-col justify-between";
+            card.innerHTML = `
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold uppercase px-2 py-1 bg-slate-100 text-slate-600 rounded">${cam.type}</span>
+                        <span class="text-lg font-bold text-blue-600">R$ ${cam.price}</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">${cam.name}</h3>
+                    <p class="text-xs text-slate-500 mb-4">Foco: ${cam.focus}</p>
+                    <div class="space-y-2 mb-6">
+                        <p class="text-sm"><strong>Prós:</strong> ${cam.pros}</p>
+                        <p class="text-sm"><strong>Contras:</strong> ${cam.cons}</p>
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs font-medium text-slate-400">${cam.megapixels} MP</span>
+                    <button class="text-sm font-semibold text-blue-600 hover:underline">Ver detalhes</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Renderizar Cards Premium
+        const cbGrid = document.getElementById('cbGrid');
+        premiumCB.forEach(cam => {
+            const card = document.createElement('div');
+            card.className = "bg-white/10 p-6 rounded-2xl border border-white/10 hover:bg-white/20 transition-all";
+            card.innerHTML = `
+                <h3 class="text-xl font-bold mb-1">${cam.name}</h3>
+                <p class="text-blue-400 font-bold text-sm mb-3">${cam.price}</p>
+                <div class="text-xs bg-blue-500/20 text-blue-200 inline-block px-2 py-1 rounded mb-4">${cam.feature}</div>
+                <p class="text-sm text-slate-300 leading-snug">${cam.description}</p>
+            `;
+            cbGrid.appendChild(card);
+        });
+
+        // Gráfico ZV-E10
+        const ctxZVE10 = document.getElementById('chartZVE10').getContext('2d');
+        new Chart(ctxZVE10, {
+            type: 'radar',
+            data: {
+                labels: ['Foco (AF)', 'Qualidade Sensor', 'Portabilidade', 'Ergonomia Foto', 'Funcionalidades Vídeo', 'Uso com Flash'],
+                datasets: [{
+                    label: 'Sony ZV-E10',
+                    data: [95, 90, 85, 40, 95, 20],
+                    backgroundColor: 'rgba(249, 115, 22, 0.2)',
+                    borderColor: 'rgb(249, 115, 22)',
+                    pointBackgroundColor: 'rgb(249, 115, 22)'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Gráfico Preços
+        const ctxPrices = document.getElementById('chartPrices').getContext('2d');
+        new Chart(ctxPrices, {
+            type: 'bar',
+            data: {
+                labels: suggestions.map(c => c.name),
+                datasets: [{
+                    label: 'Preço Médio (R$)',
+                    data: suggestions.map(c => c.price),
+                    backgroundColor: [
+                        '#94a3b8', '#64748b', '#cbd5e1', '#3b82f6', '#475569'
+                    ],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
